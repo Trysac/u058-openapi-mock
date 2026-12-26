@@ -64,8 +64,15 @@ Paths are matched segment by segment following OpenAPI 3.1 section 4.8.8: concre
 
 ## CLI
 
+Run it from a clone of this repository:
+
 ```sh
-openapi-mock <spec> [--port 4010] [--host 127.0.0.1] [--seed 1] [--error-rate 0..1] [--dry-run]
+npm ci && npm run build
+node dist/bin.js openapi.json --port 4010
+```
+
+```sh
+node dist/bin.js <spec> [--port 4010] [--host 127.0.0.1] [--seed 1] [--error-rate 0..1] [--dry-run]
 ```
 
 `--dry-run` prints one sorted `METHOD path` line per operation and exits with 0. Otherwise the server runs and prints one `METHOD route status` line per request until SIGINT. Exit codes: `0` success, `1` the server cannot start, `2` invalid specification, bad arguments or an unknown flag.
